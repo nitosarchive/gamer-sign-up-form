@@ -25,6 +25,8 @@ const strengthBar = strength.querySelectorAll("span");
 let bars = 0;
 const passStrength = document.getElementById("passStrength");
 passStrength.style.textTransform = "uppercase";
+const signBtn = document.getElementById("signBtn");
+
 function concealment(x) {
   if (x.type === "password") {
     x.type = "text";
@@ -66,6 +68,7 @@ function strengthAssess() {
       passStrength.innerText = "Strong";
       passStrength.style.color = "rgb(191, 245, 56)";
     }
+
     barProgression++;
   });
 }
@@ -105,9 +108,10 @@ function userInputEvent() {
   if (userInput.value.length > 20) {
     return;
   }
-  if (userInput.value.length === 0) {
+
+  if (userInput.value === "") {
     concurrentName.innerText = "unassigned";
-  }
+  } else concurrentName.innerText = userInput.value;
 
   if (userInput.value.length >= 3 && userTally === false) {
     userTally = true;
@@ -117,7 +121,6 @@ function userInputEvent() {
     checkTally--;
   }
   checkCount.innerText = checkTally;
-  concurrentName.innerText = userInput.value;
 
   completeness();
   tickMark(userInput, userTally);
@@ -143,9 +146,8 @@ function emailInputEvent() {
 }
 
 function passwordInputEvent() {
-  if (passInput.value.length <= 8) {
-    bars = Math.floor(passInput.value.length / 2);
-  }
+  bars = Math.floor(passInput.value.length / 2);
+  if (bars > 4) bars = 4;
 
   if (passInput.value.length >= 8 && passwordTally === false) {
     passwordTally = true;
@@ -202,3 +204,10 @@ passInput.addEventListener("input", passwordInputEvent);
 emailInput.addEventListener("input", emailInputEvent);
 
 userInput.addEventListener("input", userInputEvent);
+
+signBtn.addEventListener("click", (e) => {
+  signBtn.style.background = "none";
+  signBtn.style.border = "";
+  signBtn.style.color = "var(--Lime-500)";
+  signBtn.value = "Transmitting_";
+});

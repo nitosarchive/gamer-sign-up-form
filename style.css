@@ -217,6 +217,7 @@ form {
   transform: translate(0, -60%);
   right: 12%;
 }
+
 .input-container > img:nth-child(1) {
   right: 2.5%;
 }
@@ -368,8 +369,9 @@ input[type="checkbox"]::after {
   transform: translate(-50%, -40%);
 }
 
-button:not(.concealed, .unconcealed) {
+#signBtn:not(.concealed, .unconcealed) {
   cursor: pointer;
+  color: var(--Neutral-900);
   font: inherit;
   text-transform: uppercase;
   font-weight: 700;
@@ -381,13 +383,13 @@ button:not(.concealed, .unconcealed) {
     box-shadow,
     0.2s linear;
 }
-
-button:not(.concealed, .unconcealed):focus {
+#signBtn button:not(.concealed, .unconcealed):focus {
   border: 1px solid var(--Lime-700);
   outline: 1px solid var(--Lime-500);
+  outline-offset: 2px;
 }
 
-button:not(.concealed, .unconcealed):hover {
+#signBtn:not(.concealed, .unconcealed):hover {
   box-shadow: 3px 3px var(--lime-alpha);
   transition: all, 1s, linear;
   background: var(--Neutral-50);

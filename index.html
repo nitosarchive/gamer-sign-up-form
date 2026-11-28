@@ -26,7 +26,7 @@
         <span>operator id</span><span id="name">unassigned</span>
       </div>
     </section>
-    <form action="" method="get" id="signForm">
+    <form action="" method="post" id="signForm">
       <span class="edge-top"></span>
       <span class="edge-bottom"></span>
       <div class="top-wrapper">
@@ -46,7 +46,13 @@
               alt=""
               class="tick hidden"
             />
-            <input id="userInput" type="text" placeholder="e.g. Vortext_07" />
+
+            <input
+              required
+              id="userInput"
+              type="text"
+              placeholder="e.g. Vortext_07"
+            />
           </div>
           <span id="userDirections"
             >3-20 characters: letters, numbers, _ or -</span
@@ -70,7 +76,12 @@
               class="tick hidden"
               alt=""
             />
-            <input id="emailInput" type="email" placeholder="you@example.com" />
+            <input
+              required
+              id="emailInput"
+              type="email"
+              placeholder="you@example.com"
+            />
           </div>
           <span id="emailInvalid" class="invalid hidden"
             ><img
@@ -86,7 +97,7 @@
             <span>password</span>
           </div>
           <div class="input-container">
-            <input id="passInput" type="password" />
+            <input required id="passInput" type="password" />
             <button class="concealed">
               <img src="" alt="password visible" />
             </button>
@@ -117,7 +128,7 @@
             <span>confirm password</span>
           </div>
           <div class="input-container">
-            <input id="retypeInput" type="password" />
+            <input required id="retypeInput" type="password" />
 
             <button class="concealed">
               <img src="" alt="password visible" />
@@ -139,6 +150,7 @@
 
       <div class="terms-wrapper">
         <input
+          required
           type="checkbox"
           id="termsCheck"
           name="checkbox"
@@ -154,7 +166,7 @@
         Accept the terms to continue</span
       >
 
-      <button class="">Initialize account</button>
+      <input type="submit" value="Initialize account" id="signBtn" />
       <div class="login-section">
         <span>Already an operator?</span>
         <a href="#">Log in</a>
