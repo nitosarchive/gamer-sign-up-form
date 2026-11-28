@@ -105,18 +105,14 @@ function completeness() {
 }
 
 function userInputEvent() {
-  if (userInput.value.length > 20) {
-    return;
-  }
-
   if (userInput.value === "") {
     concurrentName.innerText = "unassigned";
   } else concurrentName.innerText = userInput.value;
 
-  if (userInput.value.length >= 3 && userTally === false) {
+  if (userInput.checkValidity() && userTally === false) {
     userTally = true;
     checkTally++;
-  } else if (userTally === true && userInput.value.length < 3) {
+  } else if (userInput.checkValidity() === false && userTally === true) {
     userTally = false;
     checkTally--;
   }
@@ -149,10 +145,10 @@ function passwordInputEvent() {
   bars = Math.floor(passInput.value.length / 2);
   if (bars > 4) bars = 4;
 
-  if (passInput.value.length >= 8 && passwordTally === false) {
+  if (passInput.checkValidity() && passwordTally === false) {
     passwordTally = true;
     checkTally++;
-  } else if (passwordTally === true && passInput.value.length < 8) {
+  } else if (passwordTally === true && passInput.checkValidity() === false) {
     passwordTally = false;
     checkTally--;
   }
@@ -164,14 +160,14 @@ function passwordInputEvent() {
 
 function retypeInputEvent() {
   if (
-    passInput.value.length >= 8 &&
+    passInput.checkValidity() &&
     passInput.value === retypeInput.value &&
     retypeTally === false
   ) {
     retypeTally = true;
     checkTally++;
   } else if (
-    (passInput.value.length < 8 && retypeTally === true) ||
+    (passInput.checkValidity() === false && retypeTally === true) ||
     (passInput.value != retypeInput.value && retypeTally === true)
   ) {
     retypeTally = false;
