@@ -26,7 +26,7 @@
         <span>operator id</span><span id="name">unassigned</span>
       </div>
     </section>
-    <form action="" method="post" id="signForm">
+    <form action="" method="post" id="signForm" novalidate>
       <span class="edge-top"></span>
       <span class="edge-bottom"></span>
       <div class="top-wrapper">
@@ -119,10 +119,10 @@
             <span></span><span></span><span></span><span></span>
           </div>
           <div class="pass-directions-container">
-            <span class="pass-directions">at least 8 characters</span>
+            <span id="passDirections">at least 8 characters</span>
             <span id="passStrength"></span>
           </div>
-          <span id="passwordInvalid" class="invalid hidden"
+          <span id="passInvalid" class="invalid hidden"
             ><img
               src="./assets/images/icon-alert.svg"
               alt="missing condition"

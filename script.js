@@ -12,7 +12,7 @@ const allInputs = document.querySelectorAll("input");
 const userInvalid = document.getElementById("userInvalid");
 const userDirections = document.getElementById("userDirections");
 const emailInvalid = document.getElementById("emailInvalid");
-const passwordInvalid = document.getElementById("passwordInvalid");
+const passInvalid = document.getElementById("passInvalid");
 const passDirections = document.getElementById("passDirections");
 const retypeInvalid = document.getElementById("retypeInvalid");
 const termsInvalid = document.getElementById("termsInvalid");
@@ -26,6 +26,7 @@ let bars = 0;
 const passStrength = document.getElementById("passStrength");
 passStrength.style.textTransform = "uppercase";
 const signBtn = document.getElementById("signBtn");
+const form = document.querySelector("form");
 
 function concealment(x) {
   if (x.type === "password") {
@@ -57,15 +58,15 @@ function strengthAssess() {
       passStrength.style.color = "rgb(255, 131, 122)";
     } else if (bars === 2) {
       bar.style.background = "rgb(255, 195, 77)";
-      passStrength.innerText = "Mild";
+      passStrength.innerText = "fair";
       passStrength.style.color = "rgb(255, 195, 77)";
     } else if (bars === 3) {
       bar.style.background = "rgb(128, 166, 33)";
-      passStrength.innerText = "Fair";
+      passStrength.innerText = "good";
       passStrength.style.color = "rgb(128, 166, 33)";
     } else if (bars === 4) {
       bar.style.background = "rgb(191, 245, 56)";
-      passStrength.innerText = "Strong";
+      passStrength.innerText = "strong";
       passStrength.style.color = "rgb(191, 245, 56)";
     }
 
@@ -112,6 +113,11 @@ function userInputEvent() {
   if (userInput.checkValidity() && userTally === false) {
     userTally = true;
     checkTally++;
+
+    if (!userInvalid.classList.contains("hidden")) {
+      userInvalid.classList.add("hidden");
+      userDirections.classList.remove("hidden");
+    }
   } else if (userInput.checkValidity() === false && userTally === true) {
     userTally = false;
     checkTally--;
@@ -131,6 +137,10 @@ function emailInputEvent() {
   if (emailValidation(emailInput.value) && emailTally === false) {
     emailTally = true;
     checkTally++;
+
+    if (!emailInput.classList.contains("hidden")) {
+      emailInvalid.classList.add("hidden");
+    }
   } else if (emailTally === true && !emailValidation(emailInput.value)) {
     emailTally = false;
     checkTally--;
@@ -148,6 +158,10 @@ function passwordInputEvent() {
   if (passInput.checkValidity() && passwordTally === false) {
     passwordTally = true;
     checkTally++;
+
+    if (!passInvalid.classList.contains("hidden")) {
+      passInvalid.classList.add("hidden");
+    }
   } else if (passwordTally === true && passInput.checkValidity() === false) {
     passwordTally = false;
     checkTally--;
@@ -164,6 +178,9 @@ function retypeInputEvent() {
     passInput.value === retypeInput.value &&
     retypeTally === false
   ) {
+    if (!retypeInvalid.classList.contains("hidden")) {
+      retypeInvalid.classList.add("hidden");
+    }
     retypeTally = true;
     checkTally++;
   } else if (
@@ -182,6 +199,9 @@ function checkboxEvent() {
   if (checkbox.checked && checkboxTally === false) {
     checkboxTally = true;
     checkTally++;
+    if (!termsInvalid.classList.contains("hidden")) {
+      termsInvalid.classList.add("hidden");
+    }
   } else {
     checkboxTally = false;
     checkTally--;
@@ -201,9 +221,52 @@ emailInput.addEventListener("input", emailInputEvent);
 
 userInput.addEventListener("input", userInputEvent);
 
-signBtn.addEventListener("click", (e) => {
+signBtn.addEventListener("click", () => {
   signBtn.style.background = "none";
   signBtn.style.border = "";
   signBtn.style.color = "var(--Lime-500)";
   signBtn.value = "Transmitting_";
+});
+
+form.addEventListener("submit", (event) => {
+  if (checkTally != 5) {
+    event.preventDefault();
+
+    signBtn.style.background = "var(--Lime-500)";
+    signBtn.style.border = "";
+    signBtn.style.color = "var(--Neutral-950)";
+    signBtn.value = "initialize account";
+  }
+
+  if (!userInput.checkValidity()) {
+    if (userInvalid.classList.contains("hidden")) {
+      userInvalid.classList.remove("hidden");
+      userDirections.classList.add("hidden");
+    }
+  }
+
+  if (!emailInput.checkValidity()) {
+    if (emailInvalid.classList.contains("hidden")) {
+      emailInvalid.classList.remove("hidden");
+    }
+  }
+
+  if (!passInput.checkValidity()) {
+    if (passInvalid.classList.contains("hidden")) {
+      passInvalid.classList.remove("hidden");
+      passDirections.classList.add("hidden");
+    }
+  }
+
+  if (!retypeInput.checkValidity()) {
+    if (retypeInvalid.classList.contains("hidden")) {
+      retypeInvalid.classList.remove("hidden");
+    }
+  }
+
+  if (!checkbox.checkValidity()) {
+    if (termsInvalid.classList.contains("hidden")) {
+      termsInvalid.classList.remove("hidden");
+    }
+  }
 });

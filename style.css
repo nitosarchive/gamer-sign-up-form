@@ -253,7 +253,7 @@ form .divider {
 .form-container > div:not(:last-of-type) {
   margin-block-end: var(--default-spacing);
 }
-.form-container span:not(.invalid, .pass-directions) {
+.form-container span:not(.invalid, #userDirections, #passDirections) {
   text-transform: uppercase;
 }
 
@@ -275,7 +275,7 @@ form .divider {
     text-transform: uppercase;
   }
 }
-.pass-directions {
+#passDirections {
   color: var(--Neutral-500);
   text-transform: lowercase;
 }
@@ -477,4 +477,12 @@ input:hover {
 
 .concealed img {
   content: url("./assets/images/icon-eye.svg");
+}
+
+input:user-invalid {
+  border: 1.3px solid var(--Red-400);
+}
+
+input:user-valid {
+  border: 1.3px solid var(--Lime-500);
 }
