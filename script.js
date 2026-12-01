@@ -190,9 +190,19 @@ function retypeInputEvent() {
     retypeTally = false;
     checkTally--;
   }
+
   checkCount.innerText = checkTally;
+  validatePassword();
   completeness();
   tickMark(retypeInput, retypeTally);
+}
+
+function validatePassword() {
+  if (passInput.value !== retypeInput.value) {
+    retypeInput.setCustomValidity("Passwords do not match");
+  } else {
+    retypeInput.setCustomValidity("");
+  }
 }
 
 function checkboxEvent() {
