@@ -88,8 +88,7 @@ body {
 
 .container {
   background: var(--Neutral-900);
-  display: flex;
-  flex-direction: column;
+
   padding-block: var(--form-padding-block);
   padding-inline: var(--form-padding-inline);
   border: 1px solid var(--Neutral-700);
@@ -99,7 +98,7 @@ body {
 
 form,
 #validated {
-  > * {
+  > *:not(:nth-child(1)) {
     margin-block-end: 1rem;
   }
 }
@@ -117,6 +116,11 @@ img {
   width: 100%;
   height: 1px;
   background: var(--Neutral-700);
+}
+
+#name.writing {
+  text-transform: none;
+  color: var(--Neutral-100);
 }
 
 h1,
@@ -167,18 +171,13 @@ section span {
 /* Form body*/
 
 form {
-  /* background: var(--Neutral-900);
+  background: var(--Neutral-900);
   display: flex;
   flex-direction: column;
-  padding-block: var(--form-padding-block);
-  padding-inline: var(--form-padding-inline);
-  border: 1px solid var(--Neutral-700);
-  position: relative;
-  max-width: 600px;
 
   > * {
     margin-block-end: 1em;
-  } */
+  }
 }
 
 .edge-top {
@@ -397,23 +396,11 @@ input[type="checkbox"]::after {
   letter-spacing: 1.4px;
   background: var(--Lime-500);
   border: none;
-  padding-block: 0.6em;
+  padding-block: 0.7rem;
   width: 100%;
   transition:
     box-shadow,
     0.2s linear;
-}
-#signBtn button:not(.concealed, .unconcealed):focus {
-  border: 1px solid var(--Lime-700);
-  outline: 1px solid var(--Lime-500);
-  outline-offset: 2px;
-}
-
-#signBtn,
-#continue:not(.concealed, .unconcealed):hover {
-  box-shadow: 3px 3px var(--lime-alpha);
-  transition: all, 1s, linear;
-  background: var(--Neutral-50);
 }
 
 .login-section {
@@ -421,6 +408,24 @@ input[type="checkbox"]::after {
   justify-content: center;
   color: var(--Neutral-400);
   gap: 0.4em;
+}
+
+#op-id {
+  color: var(--Lime-500);
+}
+
+/*States*/
+
+button:not(.concealed, .unconcealed):focus {
+  border: 1px solid var(--Lime-700);
+  outline: 1px solid var(--Lime-500);
+  outline-offset: 2px;
+}
+
+button:not(.concealed, .unconcealed):hover {
+  box-shadow: 3px 3px var(--lime-alpha);
+  transition: all, 1s, linear;
+  background: var(--Neutral-50);
 }
 
 a:hover {
@@ -431,8 +436,6 @@ a:hover {
 input:hover {
   border-color: var(--Neutral-50);
 }
-
-/*States*/
 
 .invalid {
   display: flex;

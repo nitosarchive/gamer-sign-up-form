@@ -28,6 +28,8 @@ passStrength.style.textTransform = "uppercase";
 const signBtn = document.getElementById("signBtn");
 const form = document.querySelector("form");
 const opId = document.getElementById("op-id");
+const validated = document.getElementById("validated");
+
 function concealment(x) {
   if (x.type === "password") {
     x.type = "text";
@@ -108,7 +110,11 @@ function completeness() {
 function userInputEvent() {
   if (userInput.value === "") {
     concurrentName.innerText = "unassigned";
-  } else concurrentName.innerText = userInput.value;
+    concurrentName.classList.remove("writing");
+  } else {
+    concurrentName.innerText = userInput.value;
+    concurrentName.classList.add("writing");
+  }
 
   if (userInput.checkValidity() && userTally === false) {
     userTally = true;
@@ -239,13 +245,16 @@ signBtn.addEventListener("click", () => {
 });
 
 form.addEventListener("submit", (event) => {
+  event.preventDefault();
   if (checkTally != 5) {
-    event.preventDefault();
-
     signBtn.style.background = "var(--Lime-500)";
     signBtn.style.border = "";
     signBtn.style.color = "var(--Neutral-950)";
     signBtn.value = "initialize account";
+  } else {
+    form.classList.add("hidden");
+    validated.classList.remove("hidden");
+    opId.innerText = userInput.value;
   }
 
   if (!userInput.checkValidity()) {
