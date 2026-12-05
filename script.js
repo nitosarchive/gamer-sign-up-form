@@ -172,6 +172,8 @@ function passwordInputEvent() {
     passwordTally = false;
     checkTally--;
   }
+
+  retypeInputEvent();
   checkCount.innerText = checkTally;
   strengthAssess();
   completeness();
