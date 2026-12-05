@@ -82,7 +82,7 @@ body {
   display: flex;
   flex-direction: column;
   padding-inline: var(--body-padding-inline);
-  line-height: 1.5;
+  line-height: 1.2;
   padding-block: var(--body-padding-block);
 }
 
@@ -96,11 +96,10 @@ body {
   max-width: 500px;
 }
 
-form,
-#validated {
-  > *:not(:nth-child(1)) {
-    margin-block-end: 1rem;
-  }
+p {
+  width: 90%;
+  line-height: 1.3;
+  color: var(--Neutral-300);
 }
 
 input {
@@ -174,9 +173,16 @@ form {
   background: var(--Neutral-900);
   display: flex;
   flex-direction: column;
+}
 
-  > * {
-    margin-block-end: 1em;
+form,
+#validated {
+  > *:not(:nth-child(1)) {
+    margin-block-end: 1.4rem;
+  }
+
+  :nth-child(1) {
+    margin-block-end: 0.75rem;
   }
 }
 
@@ -203,7 +209,9 @@ form {
 }
 
 /*Form Interior */
-
+.init {
+  font-size: 0.875rem;
+}
 .input-container {
   position: relative;
   display: flex;
@@ -340,6 +348,7 @@ input::-webkit-input-placeholder {
 .terms-wrapper {
   display: flex;
   width: 100%;
+  margin: 0;
   align-items: flex-start;
 }
 
@@ -393,10 +402,10 @@ input[type="checkbox"]::after {
   font: inherit;
   text-transform: uppercase;
   font-weight: 700;
-  letter-spacing: 1.4px;
+  letter-spacing: 2px;
   background: var(--Lime-500);
   border: none;
-  padding-block: 0.7rem;
+  padding-block: 1rem;
   width: 100%;
   transition:
     box-shadow,
@@ -455,6 +464,12 @@ input:hover {
   animation: complete-shake 1s linear;
 }
 
+/*Validated */
+
+#validated {
+  align-items: flex-start;
+  font-size: 1.125rem;
+}
 @keyframes complete-shake {
   0% {
     transform: translate(1px, 1px) rotate(0deg);
@@ -514,6 +529,7 @@ input:user-valid {
 @media screen and (min-width: 768px) {
   body {
     align-items: center;
+    min-height: 100vh;
   }
 
   header {
@@ -530,6 +546,5 @@ input:user-valid {
     background-position: right;
     flex-direction: row;
     justify-content: center;
-    min-height: 100vh;
   }
 }
