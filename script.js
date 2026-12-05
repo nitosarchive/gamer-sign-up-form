@@ -27,7 +27,7 @@ const passStrength = document.getElementById("passStrength");
 passStrength.style.textTransform = "uppercase";
 const signBtn = document.getElementById("signBtn");
 const form = document.querySelector("form");
-
+const opId = document.getElementById("op-id");
 function concealment(x) {
   if (x.type === "password") {
     x.type = "text";
