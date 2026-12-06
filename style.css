@@ -79,8 +79,6 @@ body {
   background-color: var(--Neutral-950);
   color: var(--Neutral-50);
   font-family: var(--jetbrains), Arial, Helvetica, sans-serif;
-  display: flex;
-  flex-direction: column;
   padding-inline: var(--body-padding-inline);
   line-height: 1.2;
   padding-block: var(--body-padding-block);
@@ -539,12 +537,50 @@ input:user-valid {
   }
 }
 
+/*Desktop design */
+
+.desktop-status {
+  display: none;
+}
+
 @media screen and (min-width: 1024px) {
   body {
     background-image: url("./assets/images/pattern-backdrop.svg");
     background-repeat: no-repeat;
     background-position: right;
-    flex-direction: row;
-    justify-content: center;
   }
+
+  h1 {
+    font-size: 4rem;
+  }
+  .body-container {
+    display: flex;
+    align-items: center;
+    width: 90%;
+    gap: 4rem;
+    justify-content: center;
+    min-height: 100vh;
+
+    margin: 0 auto;
+  }
+
+  .desktop-status {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .container {
+    width: 50%;
+  }
+
+  .bottom-section {
+    justify-content: none;
+  }
+}
+
+.dotted-divider {
+  width: 100%;
+
+  border-block-end: 2px dotted var(--Neutral-700);
 }
