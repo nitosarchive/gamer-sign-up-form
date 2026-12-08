@@ -306,12 +306,15 @@ form.addEventListener("submit", (event) => {
       userInvalid.classList.remove("hidden");
       userDirections.classList.add("hidden");
     }
+
+    statusFalse(userStatus);
   }
 
   if (!emailInput.checkValidity()) {
     if (emailInvalid.classList.contains("hidden")) {
       emailInvalid.classList.remove("hidden");
     }
+    statusFalse(emailStatus);
   }
 
   if (!passInput.checkValidity()) {
@@ -319,17 +322,24 @@ form.addEventListener("submit", (event) => {
       passInvalid.classList.remove("hidden");
       passDirections.classList.add("hidden");
     }
+
+    statusFalse(passStatus);
   }
 
   if (!retypeInput.checkValidity()) {
     if (retypeInvalid.classList.contains("hidden")) {
       retypeInvalid.classList.remove("hidden");
     }
+    statusFalse(retypeStatus);
   }
 
   if (!checkbox.checkValidity()) {
     if (termsInvalid.classList.contains("hidden")) {
       termsInvalid.classList.remove("hidden");
     }
+
+    statusFalse(termsStatus);
   }
+
+  checklist.innerHTML = "<span> Provisioned</span>";
 });
