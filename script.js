@@ -29,6 +29,11 @@ const signBtn = document.getElementById("signBtn");
 const form = document.querySelector("form");
 const opId = document.getElementById("op-id");
 const validated = document.getElementById("validated");
+const userStatus = document.getElementById("user-status");
+const emailStatus = document.getElementById("email-status");
+const passStatus = document.getElementById("pass-status");
+const retypeStatus = document.getElementById("retype-status");
+const termsStatus = document.getElementById("terms-status");
 
 function concealment(x) {
   if (x.type === "password") {
@@ -74,6 +79,32 @@ function strengthAssess() {
 
     barProgression++;
   });
+}
+
+function statusFalse(status) {
+  if (status.classList.contains("true")) {
+    status.classList.remove("true");
+  }
+  status.classList.add("false");
+  if (status === userStatus) {
+    status.innerText = "too short";
+  } else if (status === emailStatus) {
+    status.innerText = "malformed";
+  } else if (status === passStatus) {
+    status.innerText = "too short";
+  } else if (status === retypeStatus) {
+    status.innerText = "mismatch";
+  } else {
+    status.innerText = "required";
+  }
+}
+
+function statusTrue(status) {
+  if (status.classList.contains("false")) {
+    status.classList.remove("false");
+  }
+  status.classList.add("true");
+  status.innerText = "ok";
 }
 
 document.addEventListener("click", (e) => {
@@ -124,9 +155,11 @@ function userInputEvent() {
       userInvalid.classList.add("hidden");
       userDirections.classList.remove("hidden");
     }
+    statusTrue(userStatus);
   } else if (userInput.checkValidity() === false && userTally === true) {
     userTally = false;
     checkTally--;
+    statusFalse(userStatus);
   }
   checkCount.innerText = checkTally;
 
@@ -147,9 +180,11 @@ function emailInputEvent() {
     if (!emailInput.classList.contains("hidden")) {
       emailInvalid.classList.add("hidden");
     }
+    statusTrue(emailStatus);
   } else if (emailTally === true && !emailValidation(emailInput.value)) {
     emailTally = false;
     checkTally--;
+    statusFalse(emailStatus);
   }
 
   checkCount.innerText = checkTally;
@@ -168,9 +203,11 @@ function passwordInputEvent() {
     if (!passInvalid.classList.contains("hidden")) {
       passInvalid.classList.add("hidden");
     }
+    statusTrue(passStatus);
   } else if (passwordTally === true && passInput.checkValidity() === false) {
     passwordTally = false;
     checkTally--;
+    statusFalse(passStatus);
   }
 
   retypeInputEvent();
@@ -191,12 +228,14 @@ function retypeInputEvent() {
     }
     retypeTally = true;
     checkTally++;
+    statusTrue(retypeStatus);
   } else if (
     (passInput.checkValidity() === false && retypeTally === true) ||
     (passInput.value != retypeInput.value && retypeTally === true)
   ) {
     retypeTally = false;
     checkTally--;
+    statusFalse(retypeStatus);
   }
 
   checkCount.innerText = checkTally;
@@ -220,9 +259,12 @@ function checkboxEvent() {
     if (!termsInvalid.classList.contains("hidden")) {
       termsInvalid.classList.add("hidden");
     }
+
+    statusTrue(termsStatus);
   } else {
     checkboxTally = false;
     checkTally--;
+    statusFalse(termsStatus);
   }
   checkCount.innerText = checkTally;
 

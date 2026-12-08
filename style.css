@@ -93,7 +93,12 @@ body {
   position: relative;
   max-width: 500px;
 }
-
+.true {
+  color: var(--Lime-700);
+}
+.false {
+  color: var(--Red-400);
+}
 p {
   width: 90%;
   line-height: 1.3;
@@ -557,7 +562,7 @@ input:user-valid {
     display: flex;
     align-items: center;
     width: 90%;
-    gap: 4rem;
+    gap: 6rem;
     justify-content: center;
     min-height: 100vh;
 
@@ -568,6 +573,7 @@ input:user-valid {
     display: flex;
     align-items: center;
     gap: 0.5rem;
+    text-transform: uppercase;
   }
 
   .container {
@@ -575,7 +581,8 @@ input:user-valid {
   }
 
   .bottom-section {
-    justify-content: none;
+    flex-direction: column;
+    gap: 1em;
   }
 }
 
@@ -583,4 +590,12 @@ input:user-valid {
   width: 100%;
 
   border-block-end: 2px dotted var(--Neutral-700);
+}
+
+.status-name {
+  color: var(--Neutral-300);
+}
+
+.desktop-status {
+  white-space: nowrap;
 }
